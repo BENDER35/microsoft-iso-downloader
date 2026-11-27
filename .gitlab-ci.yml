@@ -1,0 +1,17 @@
+stages:
+  - verify
+
+# El proyecto en GitLab es un mirror de https://github.com/BENDER35/microsoft-iso-downloader.
+# Este trabajo comprueba que el commit desplegado coincide con el de GitHub.
+verify-mirror:
+  stage: verify
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache git
+  script:
+    - UPSTREAM=$(git ls-remote https://github.com/BENDER35/microsoft-iso-downloader.git HEAD | awk '{print $1}')
+    - echo "GitHub HEAD = $UPSTREAM"
+    - echo "GitLab  HEAD = $CI_COMMIT_SHA"
+    - test "$UPSTREAM" = "$CI_COMMIT_SHA"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "mirror_update" || $CI_PIPELINE_SOURCE == "push"'
