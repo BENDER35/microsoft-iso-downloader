@@ -118,7 +118,8 @@ Las ISO de cliente se obtienen del mismo endpoint que usa la página web de Micr
 
 - **Origen (GitHub):** https://github.com/BENDER35/microsoft-iso-downloader
 - **Mirror automático (GitLab):** https://gitlab.com/BENDER_5000/microsoft-iso-downloader
-- El mirror se configura mediante la función de *pull mirror* nativa de GitLab y se comprueba en CI comparando el SHA del commit.
+- El mirror se sincroniza automáticamente con `.github/workflows/mirror-to-gitlab.yml` en cada `push` a GitHub (usa los secretos `GITLAB_TOKEN` y `GITLAB_REPO`). GitLab es de solo lectura: no commits directos allí.
+- La sincronización se verifica con `bash scripts/verify_mirror.sh` y con el trabajo `verify-mirror` de `.gitlab-ci.yml`, que compara los SHA de ambos repositorios.
 - Cada release incluye: ZIP con el código y las guías, paquete `.deb` (arquitectura `all`) y paquete `.rpm` (noarch).
 
 ## Guías didácticas
