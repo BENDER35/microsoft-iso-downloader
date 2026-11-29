@@ -1,0 +1,58 @@
+# Descargador oficial de ISOs de Windows
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentación en castellán, inglés y bable/asturianu.
+
+## Descripción
+
+script en Python 3 (sin dependencias externas) que baxada todas les imágenes ISO de Windows que Microsoft ofrece públicamente, incluidas les ISO de evaluación, y al terminar pregunta si quieres grabarlas en un DVD o copiarlas a un pendrive USB.
+
+## Ficheros principales
+
+- `microsoft_iso_downloader.py`
+- `packaging/build_release.sh`
+- `scripts/verify_mirror.sh`
+- `tests/smoke_online.sh`
+- `tests/test_downloader.py`
+
+
+## Requisitos
+
+- Git y un terminal con Bash (Linux, macOS o WSL).
+- Python 3 o PowerShell, según el script.
+- Permisos d’execución: `chmod +x *.sh`.
+
+## Instalación
+
+```bash
+git clone https://github.com/BENDER35/microsoft-iso-downloader.git
+cd microsoft-iso-downloader
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usu
+
+```bash
+sudo apt install ./microsoft-iso-downloader_1.0.0_all.deb
+sudo rpm -i microsoft-iso-downloader-1.0.0-1.noarch.rpm
+unzip microsoft-iso-downloader-1.0.0.zip
+cd microsoft-iso-downloader-1.0.0
+python3 microsoft_iso_downloader.py --help
+git clone https://github.com/BENDER35/microsoft-iso-downloader.git
+```
+
+Usa siempres `--help` pa ver les opciones reales.
+
+## Espeyu automáticu
+
+Sincronización bidireccional GitHub ↔ GitLab con GitHub Actions y GitLab CI. Los tokens guárden(se) como secretos (`GITLAB_TOKEN` en GitHub, `GH_TOKEN` en GitLab).
+
+- GitHub: `BENDER35/microsoft-iso-downloader`
+- GitLab: `BENDER_5000/microsoft-iso-downloader`
+
+Pa forzar una sincronización manual, executa `scripts/mirror-to-gitlab.sh` o `scripts/mirror-to-github.sh`.
+
+## Llicencia
+
+Mira el ficheru `LICENSE` del repositoriu.

@@ -1,0 +1,66 @@
+# Guía didáctica: Descargador oficial de ISOs de Windows
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Oxetivu
+
+Aprender a usar `microsoft_iso_downloader.py` pasu a pasu, entender cada opción y comprobar el resultáu.
+
+## Antes d’empezar
+
+script en Python 3 (sin dependencias externas) que baxada todas les imágenes ISO de Windows que Microsoft ofrece públicamente, incluidas les ISO de evaluación, y al terminar pregunta si quieres grabarlas en un DVD o copiarlas a un pendrive USB.
+
+## Pasu 1. Preparar l’entornu
+
+```bash
+git clone https://github.com/BENDER35/microsoft-iso-downloader.git
+cd microsoft-iso-downloader
+chmod +x microsoft_iso_downloader.py
+```
+
+## Pasu 2. Probar de forma segura
+
+Executa primero l’ayuda o’l modo simulación (si esiste) y llee la salida:
+
+```bash
+./microsoft_iso_downloader.py --help
+```
+
+## Pasu 3. Executar un casu real
+
+```bash
+sudo apt install ./microsoft-iso-downloader_1.0.0_all.deb
+sudo rpm -i microsoft-iso-downloader-1.0.0-1.noarch.rpm
+unzip microsoft-iso-downloader-1.0.0.zip
+cd microsoft-iso-downloader-1.0.0
+python3 microsoft_iso_downloader.py --help
+git clone https://github.com/BENDER35/microsoft-iso-downloader.git
+```
+
+## Pasu 4. Comprobar
+
+- Mira los ficheros xeneraos y la salida de terminal.
+- Usa `git status` pa confirmar que nun hai cambeos inesperaos.
+- Si da fallu, vuelve executar con `--help` y revisa los requisitos.
+
+## Exercicios
+
+1. Executa el script con cada opción principal y anota les diferencies.
+2. Cambia un parámetru y esplica cómo cambia’l resultáu.
+3. Restaura l’estáu inicial con `git checkout -- .`.
+
+## Problemes habituales
+
+| Síntoma | Aición |
+|---|---|
+| `Permission denied` | `chmod +x microsoft_iso_downloader.py` |
+| Falta un módulu de Python | `python3 -m pip install <módulu>` |
+| L’espeyu nun sincroniza | Comprueba los secretos `GITLAB_TOKEN` / `GH_TOKEN` |
+
+## Glosariu
+
+- **script**: ficheru con instrucciones pa automatizar una xera.
+- **espeyu**: copia idéntica del repositoriu n’otra plataforma.
+- **dry-run**: simulación que nun cambia nada.
+
+Pa más contestu: Script en Python 3 (sin dependencias externas) que descarga todas las imágenes ISO de Windows que Microsoft ofrece públicamente, incluidas las ISO de evaluación, y al terminar pregunta si quieres grabarlas en un DVD o copiarlas a un pendrive USB..

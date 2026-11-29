@@ -1,0 +1,66 @@
+# Didactic guide: Descargador oficial de ISOs de Windows
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Goal
+
+Learn how to use `microsoft_iso_downloader.py` step by step, understand each option and verify the result.
+
+## Before you start
+
+Script en Python 3 (sin dependencias externas) que descarga todas las imágenes ISO de Windows que Microsoft ofrece públicamente, incluidas las ISO de evaluación, y al terminar pregunta si quieres grabarlas en un DVD o copiarlas a un pendrive USB.
+
+## Step 1. Prepare the environment
+
+```bash
+git clone https://github.com/BENDER35/microsoft-iso-downloader.git
+cd microsoft-iso-downloader
+chmod +x microsoft_iso_downloader.py
+```
+
+## Step 2. Test safely
+
+Run the help or dry-run mode first (if available) and read the output:
+
+```bash
+./microsoft_iso_downloader.py --help
+```
+
+## Step 3. Run a real case
+
+```bash
+sudo apt install ./microsoft-iso-downloader_1.0.0_all.deb
+sudo rpm -i microsoft-iso-downloader-1.0.0-1.noarch.rpm
+unzip microsoft-iso-downloader-1.0.0.zip
+cd microsoft-iso-downloader-1.0.0
+python3 microsoft_iso_downloader.py --help
+git clone https://github.com/BENDER35/microsoft-iso-downloader.git
+```
+
+## Step 4. Verify
+
+- Check the generated files and terminal output.
+- Run `git status` to confirm no unexpected changes.
+- If something fails, rerun with `--help` and review the requirements.
+
+## Exercises
+
+1. Run the script with each main option and note the differences.
+2. Change one parameter and explain how the result changes.
+3. Restore the initial state with `git checkout -- .`.
+
+## Troubleshooting
+
+| Symptom | Action |
+|---|---|
+| `Permission denied` | `chmod +x microsoft_iso_downloader.py` |
+| Missing Python module | `python3 -m pip install <module>` |
+| Mirror not syncing | Check `GITLAB_TOKEN` / `GH_TOKEN` secrets |
+
+## Glossary
+
+- **script**: file with instructions to automate a task.
+- **mirror**: identical copy of the repository on another platform.
+- **dry-run**: simulation that changes nothing.
+
+For more context: Script en Python 3 (sin dependencias externas) que descarga todas las imágenes ISO de Windows que Microsoft ofrece públicamente, incluidas las ISO de evaluación, y al terminar pregunta si quieres grabarlas en un DVD o copiarlas a un pendrive USB..
