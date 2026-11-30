@@ -64,3 +64,9 @@ git clone https://github.com/BENDER35/microsoft-iso-downloader.git
 - **dry-run**: simulation that changes nothing.
 
 For more context: Script en Python 3 (sin dependencias externas) que descarga todas las imágenes ISO de Windows que Microsoft ofrece públicamente, incluidas las ISO de evaluación, y al terminar pregunta si quieres grabarlas en un DVD o copiarlas a un pendrive USB..
+
+## Appendix: Windows
+
+1. Install WSL2 with `wsl --install` and work from the Ubuntu distribution.
+2. To sync mirrors from PowerShell, set `GITLAB_TOKEN` or `GH_TOKEN` and run the corresponding `.ps1` in `scripts/`.
+3. Verify with `git status` and `git ls-remote` on both platforms.

@@ -147,3 +147,17 @@ bash packaging/build_release.sh 1.0.0        # genera ZIP, DEB y RPM en dist/
 ## Licencia
 
 Código bajo [MIT](LICENSE). Las imágenes ISO descargadas son propiedad de Microsoft y se rigen por sus propias licencias; este proyecto no concede ningún derecho sobre ellas.
+
+## Uso en Windows
+
+- **WSL2 (recomendado):** `wsl --install`, después abre Ubuntu y ejecuta los scripts `.sh` como en Linux.
+- **PowerShell nativo:** los scripts de espejo tienen versión `.ps1` en `scripts/`:
+
+```powershell
+$env:GITLAB_TOKEN = "tu-token-de-gitlab"
+.\scripts\mirror-to-gitlab.ps1
+$env:GH_TOKEN = "tu-token-de-github"
+.\scripts\mirror-to-github.ps1
+```
+
+- Si el script principal solo existe en Bash, ejecútalo desde WSL o Git Bash.
