@@ -1,4 +1,9 @@
-# Descargador oficial de ISOs de Windows
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_desc_winis
+- GitLab: https://gitlab.com/BENDER_5000/sc_desc_winis
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 [![CI](https://github.com/BENDER35/microsoft-iso-downloader/actions/workflows/ci.yml/badge.svg)](https://github.com/BENDER35/microsoft-iso-downloader/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/BENDER35/microsoft-iso-downloader)](https://github.com/BENDER35/microsoft-iso-downloader/releases)
