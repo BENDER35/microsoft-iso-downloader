@@ -1,33 +1,36 @@
-name: Mirror to GitLab
+name: Mirror GitHub -> GitLab
 
-# GitHub es el origen; GitLab es un mirror de solo lectura.
-# Requiere los secretos GITLAB_TOKEN (token de proyecto con write_repository)
-# y GITLAB_REPO (ruta del proyecto en GitLab).
 on:
   push:
-    branches: ["**"]
-    tags: ["**"]
+    branches: ['**']
+    tags: ['**']
+  schedule:
+    - cron: '23 */6 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: mirror-to-gitlab-${{ github.repository }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   mirror:
+    name: GitHub -> GitLab (sin force)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Sincronizar con GitLab
+      - name: Empujar ramas y etiquetas a GitLab
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
-          GITLAB_REPO: ${{ secrets.GITLAB_REPO }}
+          GITLAB_MIRROR_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
+          GL_TOKEN: ${{ secrets.GL_TOKEN }}
         run: |
-          if [ -z "${GITLAB_TOKEN}" ] || [ -z "${GITLAB_REPO}" ]; then
-            echo "Secretos GITLAB_TOKEN/GITLAB_REPO no configurados; se omite el mirror."
+          if [ -z "${GITLAB_TOKEN:-}${GITLAB_MIRROR_TOKEN:-}${GL_TOKEN:-}" ]; then
+            echo "::warning::Falta GITLAB_TOKEN/GITLAB_MIRROR_TOKEN en Secrets: espejo omitido (configuralo, ver PLATAFORMAS.md)"
             exit 0
           fi
-          git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/${GITLAB_REPO}.git"
-          git push --force gitlab "refs/heads/*:refs/heads/*" "refs/tags/*:refs/tags/*"
+          bash scripts/mirror.sh --to gitlab
